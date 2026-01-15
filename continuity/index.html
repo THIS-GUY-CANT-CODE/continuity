@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONTINUITY</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Title Screen -->
+        <div id="title-screen" class="screen active">
+            <div class="title-content">
+                <h1>CONTINUITY</h1>
+                <p class="subtitle">A bureaucratic simulation</p>
+                <button id="start-button" class="main-button">BEGIN</button>
+                <p class="instruction">You are a foreign student.<br>Complete your degree.<br>Maintain your status.</p>
+            </div>
+        </div>
+
+        <!-- Main Game Screen -->
+        <div id="game-screen" class="screen">
+            <!-- HUD -->
+            <div id="hud">
+                <div class="hud-section">
+                    <span class="hud-label">CYCLE</span>
+                    <span id="cycle-display" class="hud-value">1</span>
+                    <span class="hud-sublabel">of 24</span>
+                </div>
+                <div class="hud-section">
+                    <span class="hud-label">TIME</span>
+                    <div id="time-bar-container">
+                        <div id="time-bar"></div>
+                    </div>
+                    <span id="time-display" class="hud-value">100</span>
+                </div>
+                <div class="hud-section">
+                    <span class="hud-label">MONEY</span>
+                    <span id="money-display" class="hud-value">200</span>
+                </div>
+                <div class="hud-section">
+                    <span class="hud-label">ACADEMIC</span>
+                    <div id="academic-bar-container">
+                        <div id="academic-bar"></div>
+                    </div>
+                    <span id="academic-display" class="hud-value">0%</span>
+                </div>
+            </div>
+
+            <!-- Main Desk Area -->
+            <div id="desk-area">
+                <!-- Mailbox -->
+                <div id="mailbox" class="desk-zone" data-zone="mailbox">
+                    <div class="zone-label">MAILBOX</div>
+                    <div id="mailbox-count" class="zone-count">0</div>
+                    <div id="mailbox-documents" class="document-stack"></div>
+                </div>
+
+                <!-- Desk Surface (for cross-referencing) -->
+                <div id="desk-surface">
+                    <div class="desk-label">DESK - Cross Reference Area</div>
+                    <div id="desk-slot-1" class="desk-slot" data-slot="1">
+                        <span class="slot-label">Document 1</span>
+                    </div>
+                    <div id="desk-slot-2" class="desk-slot" data-slot="2">
+                        <span class="slot-label">Document 2</span>
+                    </div>
+                    <div id="comparison-result" class="comparison-result hidden"></div>
+                </div>
+
+                <!-- Folder -->
+                <div id="folder" class="desk-zone" data-zone="folder">
+                    <div class="zone-label">FOLDER</div>
+                    <div id="folder-count" class="zone-count">0/6</div>
+                    <div id="folder-documents" class="document-stack"></div>
+                </div>
+            </div>
+
+            <!-- Document Viewer Modal -->
+            <div id="document-viewer" class="modal hidden">
+                <div class="modal-content document-paper">
+                    <div id="doc-header">
+                        <div id="doc-issuer" class="doc-issuer"></div>
+                        <div id="doc-title" class="doc-title"></div>
+                        <div id="doc-reference" class="doc-reference"></div>
+                    </div>
+                    <div id="doc-body">
+                        <div id="doc-content" class="doc-content"></div>
+                        <div id="doc-fields" class="doc-fields"></div>
+                    </div>
+                    <div id="doc-stamps" class="doc-stamps"></div>
+                    <div id="doc-actions" class="doc-actions"></div>
+                    <button id="doc-close" class="doc-close-btn">CLOSE</button>
+                </div>
+            </div>
+
+            <!-- Cycle End Modal -->
+            <div id="cycle-end-modal" class="modal hidden">
+                <div class="modal-content cycle-end-paper">
+                    <h2>END OF CYCLE <span id="end-cycle-num"></span></h2>
+                    <div id="cycle-summary"></div>
+                    <button id="next-cycle-btn" class="main-button">NEXT CYCLE</button>
+                </div>
+            </div>
+
+            <!-- Bottom Actions -->
+            <div id="bottom-bar">
+                <div id="message-area">
+                    <span id="game-message">Drag documents to desk to cross-reference. Click to read.</span>
+                </div>
+                <button id="end-cycle-btn" class="action-button">END CYCLE</button>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="gameover-screen" class="screen">
+            <div id="gameover-content"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/engine.js"></script>
+    <script src="js/documents.js"></script>
+    <script src="js/story.js"></script>
+    <script src="js/desk.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

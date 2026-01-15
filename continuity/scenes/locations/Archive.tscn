@@ -1,0 +1,98 @@
+[gd_scene load_steps=2 format=3 uid="uid://archive_location"]
+
+[ext_resource type="Script" path="res://scenes/locations/Archive.gd" id="1_archive"]
+
+[node name="Archive" type="Node2D"]
+script = ExtResource("1_archive")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 570.0
+color = Color(0.12, 0.12, 0.14, 1)
+
+[node name="Room" type="Node2D" parent="."]
+position = Vector2(640, 285)
+
+[node name="Floor" type="ColorRect" parent="Room"]
+offset_left = -500.0
+offset_top = -250.0
+offset_right = 500.0
+offset_bottom = 250.0
+color = Color(0.18, 0.18, 0.2, 1)
+
+[node name="FilingCabinets" type="HBoxContainer" parent="Room"]
+offset_left = -400.0
+offset_top = -200.0
+offset_right = 400.0
+offset_bottom = 50.0
+
+[node name="Cabinet1" type="ColorRect" parent="Room/FilingCabinets"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.3, 0.3, 0.32, 1)
+
+[node name="Label" type="Label" parent="Room/FilingCabinets/Cabinet1"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 150.0
+offset_bottom = 50.0
+text = "A-F"
+
+[node name="Cabinet2" type="ColorRect" parent="Room/FilingCabinets"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.3, 0.3, 0.32, 1)
+
+[node name="Label" type="Label" parent="Room/FilingCabinets/Cabinet2"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 150.0
+offset_bottom = 50.0
+text = "G-M"
+
+[node name="Cabinet3" type="ColorRect" parent="Room/FilingCabinets"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.3, 0.3, 0.32, 1)
+
+[node name="Label" type="Label" parent="Room/FilingCabinets/Cabinet3"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 150.0
+offset_bottom = 50.0
+text = "N-S"
+
+[node name="Cabinet4" type="ColorRect" parent="Room/FilingCabinets"]
+layout_mode = 2
+size_flags_horizontal = 3
+color = Color(0.3, 0.3, 0.32, 1)
+
+[node name="Label" type="Label" parent="Room/FilingCabinets/Cabinet4"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 150.0
+offset_bottom = 50.0
+text = "T-Z"
+
+[node name="ReferenceDesk" type="ColorRect" parent="Room"]
+offset_left = -200.0
+offset_top = 100.0
+offset_right = 200.0
+offset_bottom = 200.0
+color = Color(0.28, 0.26, 0.24, 1)
+
+[node name="Label" type="Label" parent="Room/ReferenceDesk"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 390.0
+offset_bottom = 40.0
+text = "REFERENCE DESK - View Only"
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="Room"]
+offset_left = -300.0
+offset_top = 220.0
+offset_right = 300.0
+offset_bottom = 250.0
+text = "Click cabinet to search records"
+horizontal_alignment = 1

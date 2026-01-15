@@ -1,0 +1,93 @@
+[gd_scene load_steps=2 format=3 uid="uid://university_location"]
+
+[ext_resource type="Script" path="res://scenes/locations/University.gd" id="1_uni"]
+
+[node name="University" type="Node2D"]
+script = ExtResource("1_uni")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 570.0
+color = Color(0.14, 0.15, 0.14, 1)
+
+[node name="Room" type="Node2D" parent="."]
+position = Vector2(640, 285)
+
+[node name="Floor" type="ColorRect" parent="Room"]
+offset_left = -500.0
+offset_top = -250.0
+offset_right = 500.0
+offset_bottom = 250.0
+color = Color(0.2, 0.22, 0.2, 1)
+
+[node name="LectureHall" type="ColorRect" parent="Room"]
+offset_left = -400.0
+offset_top = -200.0
+offset_right = 100.0
+offset_bottom = 100.0
+color = Color(0.25, 0.27, 0.25, 1)
+
+[node name="Label" type="Label" parent="Room/LectureHall"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 200.0
+offset_bottom = 40.0
+text = "LECTURE HALL"
+
+[node name="AttendBtn" type="Button" parent="Room/LectureHall"]
+offset_left = 150.0
+offset_top = 120.0
+offset_right = 300.0
+offset_bottom = 160.0
+text = "ATTEND CLASS"
+
+[node name="AdminOffice" type="ColorRect" parent="Room"]
+offset_left = 150.0
+offset_top = -200.0
+offset_right = 400.0
+offset_bottom = -50.0
+color = Color(0.28, 0.26, 0.25, 1)
+
+[node name="Label" type="Label" parent="Room/AdminOffice"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 200.0
+offset_bottom = 40.0
+text = "ADMIN OFFICE"
+
+[node name="Library" type="ColorRect" parent="Room"]
+offset_left = 150.0
+offset_top = 0.0
+offset_right = 400.0
+offset_bottom = 150.0
+color = Color(0.22, 0.24, 0.26, 1)
+
+[node name="Label" type="Label" parent="Room/Library"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 200.0
+offset_bottom = 40.0
+text = "LIBRARY"
+
+[node name="StudyBtn" type="Button" parent="Room/Library"]
+offset_left = 50.0
+offset_top = 80.0
+offset_right = 200.0
+offset_bottom = 120.0
+text = "STUDY"
+
+[node name="ProgressLabel" type="Label" parent="Room"]
+offset_left = -300.0
+offset_top = 180.0
+offset_right = 300.0
+offset_bottom = 220.0
+text = "Academic Progress: 0%"
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="Room"]
+offset_left = -300.0
+offset_top = 210.0
+offset_right = 300.0
+offset_bottom = 240.0
+text = "Enrollment: ACTIVE"
+horizontal_alignment = 1
